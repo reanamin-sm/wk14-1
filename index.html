@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Habits Quest — Grade 8 English (10-Min Activity)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #3b6ef5;
+      --primary-dark: #2754d1;
+      --primary-light: #eef3ff;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* Header & Timer Bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill.timer-warn {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Stepper */
+    .stepper {
+      max-width: 820px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .step-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(59, 110, 245, 0.25);
+    }
+
+    .step-tab.done {
+      border-color: var(--success);
+      color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .step-tab.done.active {
+      background: var(--success);
+      color: #fff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .stage-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .stage-time {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .instruction {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* Reading Passage Box */
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 10px;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .target-phrase {
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      border-bottom: 2px solid #eab308;
+      transition: all 0.15s;
+      display: inline-block;
+    }
+
+    .target-phrase:hover, .target-phrase.selected {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-color: var(--primary-dark);
+    }
+
+    .target-phrase.checked {
+      background: var(--success-bg);
+      color: #166534;
+      border-bottom-color: var(--success);
+    }
+
+    /* Definition Inspector */
+    .inspector {
+      background: var(--primary-light);
+      border: 1px solid #c7d7fe;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .inspector-empty {
+      color: var(--primary-dark);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .inspector-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ko-hint {
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .inspector-def {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .inspector-ex {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .dot.filled {
+      background: var(--success);
+    }
+
+    /* Stage 2: Matching Grid */
+    .match-container {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .match-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 500;
+    }
+
+    .match-btn.phrase-item {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .match-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .match-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .match-btn.matched {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #166534;
+      cursor: default;
+    }
+
+    .match-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Stage 3: Context Cloze */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .bank-chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .cloze-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .cloze-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+    }
+
+    .cloze-item.correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .cloze-item.incorrect {
+      border-color: var(--error);
+      background: #fef2f2;
+    }
+
+    select.cloze-select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: 0 4px;
+      cursor: pointer;
+    }
+
+    .feedback-msg {
+      font-size: 0.85rem;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .feedback-msg.ok { color: var(--success); }
+    .feedback-msg.err { color: var(--error); }
+
+    /* Stage 4: Production */
+    .prompt-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .prompt-box strong {
+      color: #92400e;
+    }
+
+    .chip-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .insert-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .insert-chip:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .insert-chip.used {
+      background: var(--success-bg);
+      color: #166534;
+      border-color: var(--success);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 115px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      line-height: 1.6;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .checklist {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .checklist-item:last-child { margin-bottom: 0; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    /* Completion Screen */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .student-output-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .name-input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .name-input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">Grade 8 English</span>
+        <h1>Building Better Study Habits</h1>
+      </div>
+      <div class="status-bar">
+        <div class="pill" id="scorePill">⭐ Score: <span id="scoreVal">0</span> / 100</div>
+        <div class="pill" id="timerPill">⏱️ <span id="timerVal">10:00</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stepper" aria-label="Activity Stages">
+    <button class="step-tab active" id="tab-1" onclick="goToStage(1)">1. Read & Notice</button>
+    <button class="step-tab" id="tab-2" onclick="goToStage(2)">2. Meaning Match</button>
+    <button class="step-tab" id="tab-3" onclick="goToStage(3)">3. Context Practice</button>
+    <button class="step-tab" id="tab-4" onclick="goToStage(4)">4. My Study Plan</button>
+  </nav>
+
+  <main>
+    <!-- STAGE 1: NOTICING IN CONTEXT -->
+    <section class="card active" id="stage-1">
+      <div class="stage-meta">
+        <span class="stage-tag">Stage 1 of 4 • Input & Noticing</span>
+        <span class="stage-time">~2 mins</span>
+      </div>
+      <h2>Read Jisoo's Story & Explore the 6 Expressions</h2>
+      <p class="instruction">Read the story below. <strong>Click all 6 highlighted expressions</strong> to see their meanings and examples before moving to Stage 2.</p>
+
+      <div class="passage-box">
+        Jisoo wanted to improve her study habits before the exam period. She began to
+        <span class="target-phrase" data-id="0" onclick="inspectPhrase(0)">keep track of</span>
+        how long she studied each day. She also learned when to
+        <span class="target-phrase" data-id="1" onclick="inspectPhrase(1)">take a break</span>
+        instead of studying for too long. While studying, she tried to
+        <span class="target-phrase" data-id="2" onclick="inspectPhrase(2)">stay away from</span>
+        her phone and made sure to
+        <span class="target-phrase" data-id="3" onclick="inspectPhrase(3)">get enough sleep</span>.
+        When she felt stressed, she learned how to
+        <span class="target-phrase" data-id="4" onclick="inspectPhrase(4)">deal with</span>
+        it by taking a short walk. After several weeks, she found it easier to
+        <span class="target-phrase" data-id="5" onclick="inspectPhrase(5)">stick to</span>
+        her new routine.
+      </div>
+
+      <div class="inspector" id="inspectorBox">
+        <div class="inspector-empty">👆 Click any yellow expression in Jisoo's story above to check its meaning!</div>
+      </div>
+
+      <div class="progress-dots">
+        <span>Explored:</span>
+        <span class="dot" id="dot-0"></span>
+        <span class="dot" id="dot-1"></span>
+        <span class="dot" id="dot-2"></span>
+        <span class="dot" id="dot-3"></span>
+        <span class="dot" id="dot-4"></span>
+        <span class="dot" id="dot-5"></span>
+        <span id="exploredCount">(0 / 6)</span>
+      </div>
+
+      <div class="btn-row">
+        <span></span>
+        <button class="btn btn-primary" id="btnNext1" disabled onclick="completeStage1()">Next: Meaning Match →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: MEANING MATCH -->
+    <section class="card" id="stage-2">
+      <div class="stage-meta">
+        <span class="stage-tag">Stage 2 of 4 • Form-Meaning Connection</span>
+        <span class="stage-time">~2.5 mins</span>
+      </div>
+      <h2>Match Each Expression to Its Meaning</h2>
+      <p class="instruction">Click an expression on the left, then click its matching English meaning on the right.</p>
+
+      <div class="match-container">
+        <div class="match-col" id="leftCol"></div>
+        <div class="match-col" id="rightCol"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStage(1)">← Back to Story</button>
+        <button class="btn btn-primary" id="btnNext2" disabled onclick="goToStage(3)">Next: Context Practice →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: CONTEXT CLOZE -->
+    <section class="card" id="stage-3">
+      <div class="stage-meta">
+        <span class="stage-tag">Stage 3 of 4 • Controlled Practice</span>
+        <span class="stage-time">~3 mins</span>
+      </div>
+      <h2>Complete the School Advice Messages</h2>
+      <p class="instruction">Choose the best expression for each student's situation. Pay attention to the context!</p>
+
+      <div class="word-bank">
+        <span class="bank-chip">keep track of</span>
+        <span class="bank-chip">take a break</span>
+        <span class="bank-chip">stay away from</span>
+        <span class="bank-chip">get enough sleep</span>
+        <span class="bank-chip">deal with</span>
+        <span class="bank-chip">stick to</span>
+      </div>
+
+      <div class="cloze-list" id="clozeList"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStage(2)">← Back</button>
+        <div>
+          <button class="btn btn-primary" id="btnCheck3" onclick="checkCloze()">Check Answers</button>
+          <button class="btn btn-success" id="btnNext3" style="display:none;" onclick="goToStage(4)">Next: My Study Plan →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: GUIDED PRODUCTION -->
+    <section class="card" id="stage-4">
+      <div class="stage-meta">
+        <span class="stage-tag">Stage 4 of 4 • Meaningful Use</span>
+        <span class="stage-time">~2.5 mins</span>
+      </div>
+      <h2>Write Your Own Exam Study Promise</h2>
+      <p class="instruction">Write <strong>3–4 sentences</strong> about how you will prepare for your next school exams. Use at least <strong>3 target expressions</strong>.</p>
+
+      <div class="prompt-box">
+        <strong>Need a starter?</strong> Try using these frames:<br>
+        • <em>Before the next exam, I want to...</em><br>
+        • <em>When I study at home, I will...</em><br>
+        • <em>If I feel tired or stressed, I plan to...</em>
+      </div>
+
+      <div style="font-size:0.85rem; font-weight:600; color:var(--muted); margin-bottom:6px;">
+        Click an expression below to insert it into your writing (turns green when detected):
+      </div>
+      <div class="chip-selector" id="prodChips"></div>
+
+      <textarea id="studentText" placeholder="Example: Before the next exam, I will make a study schedule and stick to it. While studying, I will stay away from games on my phone..." oninput="evaluateWriting()"></textarea>
+
+      <div class="checklist">
+        <div class="checklist-item" id="chk-phrases">⬜ Use at least <strong>3 target expressions</strong> (<span id="usedPhraseCount">0</span>/3 detected)</div>
+        <div class="checklist-item" id="chk-sentences">⬜ Write at least <strong>20 words</strong> (<span id="wordCount">0</span> words)</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStage(3)">← Back</button>
+        <button class="btn btn-success" id="btnFinish" disabled onclick="finishActivity()">Complete Activity 🎉</button>
+      </div>
+    </section>
+
+    <!-- COMPLETION SUMMARY -->
+    <section class="card" id="stage-5">
+      <div class="stage-meta">
+        <span class="stage-tag">Activity Complete!</span>
+        <span class="stage-time">Great job!</span>
+      </div>
+      <h2>Your Study Habits Mission Summary</h2>
+      <p class="instruction">Enter your name below and show this screen to your teacher (or copy your result).</p>
+
+      <div class="name-input-row">
+        <input type="text" id="studentName" placeholder="Class & Name (e.g., 2-3 Kim Minjun)" />
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="finalScore">0 / 100</div>
+          <div class="stat-label">Total Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="finalTime">00:00</div>
+          <div class="stat-label">Time Used</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="finalExprCount">0 / 6</div>
+          <div class="stat-label">Expressions Used</div>
+        </div>
+      </div>
+
+      <div class="student-output-card">
+        <div style="font-weight:700; color:#166534; margin-bottom:6px;">📝 Your Study Habit Promise:</div>
+        <p id="finalWritingDisplay" style="white-space: pre-wrap; font-size:0.98rem;"></p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStage(4)">← Edit Writing</button>
+        <button class="btn btn-primary" id="copyBtn" onclick="copyReport()">📋 Copy Result for Teacher</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const EXPRESSIONS = [
+      {
+        id: 0,
+        phrase: "keep track of",
+        forms: ["keep track of", "keeps track of", "kept track of", "keeping track of"],
+        ko: "~을 기록하다 / 파악하다",
+        def: "to write down or remember information so you know what is happening",
+        ex: "I use a planner to keep track of my homework.",
+        clozeSentence: "Minho uses a small notebook to ________ how many English words he learns every week.",
+        hint: "Think about recording or counting progress over time."
+      },
+      {
+        id: 1,
+        phrase: "take a break",
+        forms: ["take a break", "takes a break", "took a break", "taking a break", "take breaks"],
+        ko: "휴식을 취하다",
+        def: "to stop working or studying for a short time to rest",
+        ex: "After studying for 50 minutes, I take a break for 10 minutes.",
+        clozeSentence: "You have been reading for two hours! You should ________ and stretch your legs.",
+        hint: "What do you do when you study for too long without stopping?"
+      },
+      {
+        id: 2,
+        phrase: "stay away from",
+        forms: ["stay away from", "stays away from", "stayed away from", "staying away from"],
+        ko: "~을 멀리하다 / 피하다",
+        def: "to avoid going near or using something",
+        ex: "During exam week, I stay away from computer games.",
+        clozeSentence: "If you want to focus on math, ________ social media until you finish.",
+        hint: "Which expression means avoiding a distraction?"
+      },
+      {
+        id: 3,
+        phrase: "get enough sleep",
+        forms: ["get enough sleep", "gets enough sleep", "got enough sleep", "getting enough sleep"],
+        ko: "충분한 수면을 취하다",
+        def: "to sleep for as many hours as your body and brain need",
+        ex: "Students need to get enough sleep to remember what they studied.",
+        clozeSentence: "Don't stay up all night before the test. Make sure to ________ so your brain works well.",
+        hint: "Look at the clue: 'Don't stay up all night'."
+      },
+      {
+        id: 4,
+        phrase: "deal with",
+        forms: ["deal with", "deals with", "dealt with", "dealing with"],
+        ko: "~을 다루다 / 대처하다",
+        def: "to take action to solve a problem or handle a difficult feeling",
+        ex: "Listening to calm music helps me deal with exam stress.",
+        clozeSentence: "Talking to friends or parents is a great way to ________ stress before exams.",
+        hint: "Which expression means handling a problem or stress?"
+      },
+      {
+        id: 5,
+        phrase: "stick to",
+        forms: ["stick to", "sticks to", "stuck to", "sticking to"],
+        ko: "~을 계속 지키다 / 고수하다",
+        def: "to continue doing what you planned or promised without giving up",
+        ex: "It is hard at first, but try to stick to your daily study plan.",
+        clozeSentence: "Making a study timetable is easy, but it is more important to ________ it every day.",
+        hint: "Which expression means continuing with a plan or routine?"
+      }
+    ];
+
+    // State
+    let score = 0;
+    let stage1Done = false;
+    let stage2Done = false;
+    let stage3Done = false;
+    let stage4Done = false;
+
+    const exploredSet = new Set();
+    let selectedLeft = null;
+    let matchedCount = 0;
+    let matchErrors = 0;
+    let clozeAttempts = 0;
+
+    // Timer (10 minutes = 600 seconds)
+    let secondsRemaining = 600;
+    let timerInterval = null;
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (secondsRemaining > 0) {
+          secondsRemaining--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(secondsRemaining / 60);
+      const s = secondsRemaining % 60;
+      const formatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('timerVal').textContent = formatted;
+      if (secondsRemaining <= 120) {
+        document.getElementById('timerPill').classList.add('timer-warn');
+      }
+    }
+
+    function addScore(points) {
+      score = Math.min(100, score + points);
+      document.getElementById('scoreVal').textContent = score;
+    }
+
+    function goToStage(num) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+
+      document.querySelectorAll('.step-tab').forEach((t, idx) => {
+        t.classList.remove('active');
+        if (idx + 1 === num) t.classList.add('active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- STAGE 1 LOGIC ---
+    function inspectPhrase(id) {
+      const item = EXPRESSIONS[id];
+      const box = document.getElementById('inspectorBox');
+      box.innerHTML = `
+        <div class="inspector-title">
+          <span>📌 ${item.phrase}</span>
+          <span class="ko-hint">${item.ko}</span>
+        </div>
+        <div class="inspector-def"><strong>Meaning:</strong> ${item.def}</div>
+        <div class="inspector-ex"><strong>Example:</strong> "${item.ex}"</div>
+      `;
+
+      document.querySelectorAll('.target-phrase').forEach(el => el.classList.remove('selected'));
+      const targetEl = document.querySelector(`.target-phrase[data-id="${id}"]`);
+      targetEl.classList.add('selected', 'checked');
+
+      if (!exploredSet.has(id)) {
+        exploredSet.add(id);
+        document.getElementById(`dot-${id}`).classList.add('filled');
+        document.getElementById('exploredCount').textContent = `(${exploredSet.size} / 6)`;
+      }
+
+      if (exploredSet.size === 6) {
+        document.getElementById('btnNext1').disabled = false;
+      }
+    }
+
+    function completeStage1() {
+      if (!stage1Done) {
+        stage1Done = true;
+        addScore(20);
+        document.getElementById('tab-1').classList.add('done');
+      }
+      goToStage(2);
+    }
+
+    // --- STAGE 2 LOGIC ---
+    function initStage2() {
+      const leftCol = document.getElementById('leftCol');
+      const rightCol = document.getElementById('rightCol');
+
+      const shuffledLeft = [...EXPRESSIONS].sort(() => Math.random() - 0.5);
+      const shuffledRight = [...EXPRESSIONS].sort(() => Math.random() - 0.5);
+
+      shuffledLeft.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn phrase-item';
+        btn.textContent = item.phrase;
+        btn.dataset.id = item.id;
+        btn.onclick = () => selectLeft(btn, item.id);
+        leftCol.appendChild(btn);
+      });
+
+      shuffledRight.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn def-item';
+        btn.textContent = item.def;
+        btn.dataset.id = item.id;
+        btn.onclick = () => selectRight(btn, item.id);
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function selectLeft(btn, id) {
+      if (btn.disabled) return;
+      document.querySelectorAll('.phrase-item').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedLeft = { btn, id };
+    }
+
+    function selectRight(btn, id) {
+      if (btn.disabled || !selectedLeft) return;
+
+      if (selectedLeft.id === id) {
+        selectedLeft.btn.classList.remove('selected');
+        selectedLeft.btn.classList.add('matched');
+        selectedLeft.btn.disabled = true;
+
+        btn.classList.add('matched');
+        btn.disabled = true;
+
+        selectedLeft = null;
+        matchedCount++;
+
+        if (matchedCount === 6 && !stage2Done) {
+          stage2Done = true;
+          const pts = Math.max(15, 25 - matchErrors * 2);
+          addScore(pts);
+          document.getElementById('tab-2').classList.add('done');
+          document.getElementById('btnNext2').disabled = false;
+        }
+      } else {
+        matchErrors++;
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 350);
+      }
+    }
+
+    // --- STAGE 3 LOGIC ---
+    function initStage3() {
+      const list = document.getElementById('clozeList');
+      const items = [
+        EXPRESSIONS[2], // stay away from
+        EXPRESSIONS[0], // keep track of
+        EXPRESSIONS[3], // get enough sleep
+        EXPRESSIONS[1], // take a break
+        EXPRESSIONS[5], // stick to
+        EXPRESSIONS[4]  // deal with
+      ];
+
+      items.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'cloze-item';
+        div.id = `cloze-box-${index}`;
+
+        const optionsHtml = EXPRESSIONS.map(opt =>
+          `<option value="${opt.id}">${opt.phrase}</option>`
+        ).join('');
+
+        const parts = item.clozeSentence.split('________');
+        div.innerHTML = `
+          <div>
+            <strong>${index + 1}.</strong> ${parts[0]}
+            <select class="cloze-select" id="select-${index}" data-answer="${item.id}">
+              <option value="">-- choose --</option>
+              ${optionsHtml}
+            </select>
+            ${parts[1]}
+          </div>
+          <div class="feedback-msg" id="fb-${index}"></div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function checkCloze() {
+      clozeAttempts++;
+      let correctCount = 0;
+
+      for (let i = 0; i < 6; i++) {
+        const sel = document.getElementById(`select-${i}`);
+        const box = document.getElementById(`cloze-box-${i}`);
+        const fb = document.getElementById(`fb-${i}`);
+        const expectedId = parseInt(sel.dataset.answer, 10);
+        const chosenVal = sel.value;
+
+        box.classList.remove('correct', 'incorrect');
+
+        if (chosenVal !== "" && parseInt(chosenVal, 10) === expectedId) {
+          correctCount++;
+          box.classList.add('correct');
+          fb.className = 'feedback-msg ok';
+          fb.textContent = "✓ Correct!";
+        } else {
+          box.classList.add('incorrect');
+          const hintText = EXPRESSIONS.find(e => e.id === expectedId).hint;
+          fb.className = 'feedback-msg err';
+          fb.textContent = `✗ Try again. Hint: ${hintText}`;
+        }
+      }
+
+      if (correctCount === 6) {
+        if (!stage3Done) {
+          stage3Done = true;
+          const pts = clozeAttempts === 1 ? 30 : 22;
+          addScore(pts);
+          document.getElementById('tab-3').classList.add('done');
+        }
+        document.getElementById('btnCheck3').style.display = 'none';
+        document.getElementById('btnNext3').style.display = 'inline-block';
+      }
+    }
+
+    // --- STAGE 4 LOGIC ---
+    function initStage4() {
+      const container = document.getElementById('prodChips');
+      EXPRESSIONS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'insert-chip';
+        btn.id = `chip-${item.id}`;
+        btn.textContent = `+ ${item.phrase}`;
+        btn.onclick = () => insertPhrase(item.phrase);
+        container.appendChild(btn);
+      });
+    }
+
+    function insertPhrase(phrase) {
+      const ta = document.getElementById('studentText');
+      const needsSpace = ta.value.length > 0 && !ta.value.endsWith(' ') && !ta.value.endsWith('\n');
+      ta.value += (needsSpace ? ' ' : '') + phrase + ' ';
+      ta.focus();
+      evaluateWriting();
+    }
+
+    function evaluateWriting() {
+      const text = document.getElementById('studentText').value.trim();
+      const lower = text.toLowerCase();
+
+      let usedCount = 0;
+      EXPRESSIONS.forEach(item => {
+        const chip = document.getElementById(`chip-${item.id}`);
+        const isUsed = item.forms.some(f => lower.includes(f));
+        if (isUsed) {
+          usedCount++;
+          chip.classList.add('used');
+        } else {
+          chip.classList.remove('used');
+        }
+      });
+
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      document.getElementById('usedPhraseCount').textContent = usedCount;
+      document.getElementById('wordCount').textContent = words;
+
+      const phrasesOk = usedCount >= 3;
+      const wordsOk = words >= 20;
+
+      document.getElementById('chk-phrases').innerHTML =
+        `${phrasesOk ? '✅' : '⬜'} Use at least <strong>3 target expressions</strong> (<span id="usedPhraseCount">${usedCount}</span>/3 detected)`;
+      document.getElementById('chk-sentences').innerHTML =
+        `${wordsOk ? '✅' : '⬜'} Write at least <strong>20 words</strong> (<span id="wordCount">${words}</span> words)`;
+
+      document.getElementById('btnFinish').disabled = !(phrasesOk && wordsOk);
+      return usedCount;
+    }
+
+    function finishActivity() {
+      const usedCount = evaluateWriting();
+      if (!stage4Done) {
+        stage4Done = true;
+        addScore(25);
+        document.getElementById('tab-4').classList.add('done');
+      }
+
+      const elapsed = 600 - secondsRemaining;
+      const m = Math.floor(elapsed / 60);
+      const s = elapsed % 60;
+
+      document.getElementById('finalScore').textContent = `${score} / 100`;
+      document.getElementById('finalTime').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('finalExprCount').textContent = `${usedCount} / 6`;
+      document.getElementById('finalWritingDisplay').textContent = document.getElementById('studentText').value.trim();
+
+      goToStage(5);
+    }
+
+    function copyReport() {
+      const name = document.getElementById('studentName').value.trim() || "Student";
+      const writing = document.getElementById('studentText').value.trim();
+      const report = `[Study Habits Activity]\nName: ${name}\nScore: ${score}/100\nStudy Plan:\n${writing}`;
+
+      navigator.clipboard.writeText(report).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => btn.textContent = "📋 Copy Result for Teacher", 2000);
+      });
+    }
+
+    // Boot
+    initStage2();
+    initStage3();
+    initStage4();
+    startTimer();
+  </script>
+</body>
+</html>
